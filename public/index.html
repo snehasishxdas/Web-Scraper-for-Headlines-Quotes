@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Scraper for Headlines &amp; Quotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">Python · BeautifulSoup4 · Requests · Vercel Serverless</span>
+        <span id="status-pill" class="status-pill">Ready</span>
+      </div>
+      <h1>Web Scraper for Headlines &amp; Quotes</h1>
+      <p class="subtitle">
+        Polite HTML extraction from <code>quotes.toscrape.com</code> and
+        <code>news.ycombinator.com</code> with <code>robots.txt</code> verification,
+        centralized CSS selectors, and clean JSON/Text exports.
+      </p>
+
+      <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="Data source">
+          <button type="button" class="seg-btn active" data-source="quotes" role="tab" aria-selected="true">
+            Quotes (100)
+          </button>
+          <button type="button" class="seg-btn" data-source="headlines" role="tab" aria-selected="false">
+            Tech Headlines (30)
+          </button>
+        </div>
+
+        <div class="actions">
+          <button id="live-scrape-btn" type="button" class="btn btn-primary">
+            Live Scrape Now
+          </button>
+          <button id="export-json-btn" type="button" class="btn btn-secondary">
+            Download JSON
+          </button>
+          <button id="export-txt-btn" type="button" class="btn btn-secondary">
+            Download TXT
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="summary-grid" class="summary-grid" aria-label="Scrape summary analytics"></section>
+
+    <section class="controls-bar">
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search text, author, tag, or domain..."
+          aria-label="Filter scraped items"
+        />
+      </div>
+
+      <div class="view-tabs" role="tablist" aria-label="Display format">
+        <button type="button" class="view-btn active" data-view="cards">Cards</button>
+        <button type="button" class="view-btn" data-view="json">JSON</button>
+        <button type="button" class="view-btn" data-view="text">Clean Text</button>
+      </div>
+    </section>
+
+    <section id="chips-bar" class="chips-bar" aria-label="Quick filters"></section>
+
+    <main id="content-area" class="content-area">
+      <div class="loading-box">Loading scraped dataset...</div>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Politeness &amp; Ethics:</strong>
+        <span id="robots-note">Checking robots.txt and keeping requests rate-limited (&ge; 1.0s delay).</span>
+      </div>
+      <div class="footer-meta">
+        Built with <code>requests</code> + <code>beautifulsoup4</code> · Ready for Vercel deployment
+      </div>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

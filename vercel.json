@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/*.py": {
+      "maxDuration": 10,
+      "includeFiles": "{scraper.py,quotes.json,quotes.txt,headlines.json,headlines.txt}"
+    }
+  }
+}

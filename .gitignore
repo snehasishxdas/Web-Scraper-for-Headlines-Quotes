@@ -1,0 +1,16 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Vercel local artifacts
+.vercel/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
